@@ -1,0 +1,13 @@
+{
+  "title": "Fable II",
+  "title_id": "4D5307F1",
+  "version": "0.0.0.18",
+  "discs": {
+    "1": {
+      "media_id": "0962B000",
+      "executables": {
+        "default.xex": "7a680559a20178b15745c20180a31fa905bbdab3da9f8a146646bb90267364eb"
+      }
+    }
+  }
+}

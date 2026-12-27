@@ -1,0 +1,26 @@
+template_dir = "templates"
+
+[project]
+name = "fable2"
+sdk_version = "0.13.1"
+game_root = "input"
+
+[entrypoint]
+file_path = "input/default.xex"
+out_directory_path = "generated/default"
+setjmp_address = 0x830008A0
+longjmp_address = 0x82CA9220
+
+# The drawing thread takes the renderer's lock again as soon as it has let it go (game_fixes.cpp).
+[[entrypoint.midasm_hook]]
+address = 0x8236FBF0
+name = "Fable2TakeRendererLock"
+registers = ["r3"]
+
+[[entrypoint.midasm_hook]]
+address = 0x8236FC70
+name = "Fable2TakeRendererLock"
+registers = ["r3"]
+
+[vector_math]
+vexptefp = "exact"
